@@ -1,0 +1,130 @@
+/* Experience Journey candidate. All overrides are confined to this page.
+   Warm Editorial tokens match the approved homepage V1 palette. */
+.experience-v2 {
+  --journey-ivory: #f2ece3;
+  --journey-navy: #132c3e;
+  --journey-teal: #08676c;
+  --journey-bronze: #95662f;
+  --journey-stone: #ded5ca;
+  --journey-paper: #fbf8f3;
+  background: var(--journey-ivory);
+}
+.experience-v2 .page { background: var(--journey-ivory); }
+.experience-v2 .bg-warm { background: #eae2d6; border-color: var(--journey-stone); }
+.experience-v2 .page h1,
+.experience-v2 .page h2,
+.experience-v2 .page h3 { color: var(--journey-navy); font-weight: 600; }
+.experience-v2 .section-label { color: var(--journey-teal); }
+.experience-v2 .section-divider { background: var(--journey-bronze); }
+.experience-v2 .journey-subtitle { margin: 16px 0 0; font-family: var(--serif); font-size: 1.4rem; font-style: italic; color: var(--journey-navy); line-height: 1.3; }
+.experience-v2 .card { background: var(--journey-paper); }
+.experience-v2 .journey-section { padding-top: 20px; }
+.experience-v2 .journey-index { margin: 34px 0 40px; }
+.experience-v2 .journey-index h3 { font-size: 1.65rem; }
+.experience-v2 .journey-index p { font-size: .875rem; }
+.experience-v2 .journey-index ol { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; margin: 22px 0 0; }
+.experience-v2 .journey-index ol::before { content: ''; position: absolute; top: 13px; left: 10%; right: 10%; height: 3px; background: #ad9b84; }
+.experience-v2 .journey-index li { position: relative; text-align: center; }
+.experience-v2 .journey-index a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 12px 8px; color: var(--journey-navy); font: 600 1.6rem/1.3 var(--serif); border-radius: 6px; }
+.experience-v2 .journey-dot { width: 26px; height: 26px; border: 3px solid #ad9b84; background: var(--journey-paper); border-radius: 50%; }
+.experience-v2 .journey-index a:hover .journey-dot,
+.experience-v2 .journey-index a:focus-visible .journey-dot { border-color: var(--journey-teal); background: var(--journey-teal); }
+.experience-v2 .journey-timeline { border-left: 2px solid var(--journey-bronze); margin-left: 10px; padding-left: 30px; }
+.experience-v2 .journey-milestone { position: relative; margin: 0 0 14px; border: 1px solid #ab9982; border-radius: 14px; background: var(--journey-paper); }
+.experience-v2 .journey-milestone::before { content: ''; position: absolute; width: 18px; height: 18px; top: 22px; left: -41px; border: 4px solid var(--journey-ivory); outline: 2px solid var(--journey-teal); border-radius: 50%; background: var(--journey-teal); }
+.experience-v2 .journey-milestone[open] { border-color: var(--journey-teal); }
+.experience-v2 .journey-milestone summary { display: flex; align-items: baseline; gap: 20px; padding: 20px 24px; cursor: pointer; list-style: none; border-radius: 13px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.experience-v2 .journey-milestone summary::-webkit-details-marker { display: none; }
+.experience-v2 .journey-period { flex: 0 0 190px; font: 600 1.85rem/1.15 var(--serif); color: var(--journey-navy); }
+.experience-v2 .journey-heading { flex: 1; padding-left: 20px; border-left: 2px solid var(--journey-bronze); font: 600 1.6rem/1.2 var(--serif); color: var(--journey-navy); }
+.experience-v2 .journey-toggle { flex: 0 0 24px; align-self: center; position: relative; width: 24px; height: 24px; }
+.experience-v2 .journey-toggle::before,
+.experience-v2 .journey-toggle::after { content: ''; position: absolute; top: 11px; left: 2px; width: 20px; height: 2px; background: var(--journey-teal); }
+.experience-v2 .journey-toggle::after { transform: rotate(90deg); }
+.experience-v2 .journey-milestone[open] .journey-toggle::after { display: none; }
+.experience-v2 .journey-detail { padding: 0 28px 26px; }
+.experience-v2 .journey-role { padding: 22px 0; border-top: 1px solid var(--journey-stone); }
+.experience-v2 .journey-role h3 { margin: 8px 0; font-size: 1.5rem; line-height: 1.25; }
+.experience-v2 .journey-role .card-year { color: var(--journey-teal); }
+.experience-v2 .journey-role .card-org { margin-bottom: 14px; }
+.experience-v2 .journey-detail ul { padding-left: 22px; }
+.experience-v2 .journey-detail li { margin: 8px 0; }
+.experience-v2 .journey-detail a { color: var(--journey-teal); text-decoration: underline; text-underline-offset: 3px; }
+.experience-v2 .journey-overview { padding: 20px 0 8px; border-top: 1px solid var(--journey-stone); }
+.experience-v2 .journey-overview h3 { font-size: 1.25rem; }
+.experience-v2 .journey-case-link { display: inline-block; min-height: 44px; padding: 10px 0; font-weight: 700; }
+.experience-v2 .journey-milestone summary:target { outline: 3px solid var(--journey-teal); outline-offset: 4px; }
+.experience-v2 .journey-milestone summary:focus-visible,
+.experience-v2 .journey-index a:focus-visible,
+.experience-v2 .journey-detail a:focus-visible { outline: 3px solid var(--journey-teal); outline-offset: 4px; }
+/* Core content remains visible without the shared reveal animation or JavaScript. */
+.experience-v2 .page .reveal { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .experience-v2 .journey-index { display: none; }
+  .experience-v2 .journey-section { padding-top: 10px; }
+  .experience-v2 .journey-timeline { margin-top: 28px; }
+  .experience-v2 .journey-milestone summary { flex-wrap: wrap; gap: 8px; padding: 20px; padding-right: 52px; position: relative; }
+  .experience-v2 .journey-period { flex-basis: 100%; font-size: 1.65rem; }
+  .experience-v2 .journey-heading { padding: 0; border: 0; font-size: 1.35rem; }
+  .experience-v2 .journey-toggle { position: absolute; right: 18px; top: 22px; }
+  .experience-v2 .journey-detail { padding: 0 20px 20px; }
+}
+@media (max-width: 480px) {
+  .experience-v2 .journey-timeline { padding-left: 20px; margin-left: 5px; }
+  .experience-v2 .journey-milestone::before { left: -31px; }
+  .experience-v2 .journey-milestone summary { padding-left: 16px; }
+  .experience-v2 .journey-detail { padding-left: 16px; padding-right: 16px; overflow-wrap: anywhere; }
+  .experience-v2 .journey-role h3 { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-v2 .journey-index a,
+  .experience-v2 .journey-milestone summary { transition: none; }
+}
+@media print {
+  .experience-v2 .journey-index { display: none; }
+  .experience-v2 .journey-milestone { break-inside: avoid; }
+  .experience-v2 .journey-milestone > .journey-detail { display: block !important; }
+}
+.experience-v2 .journey-overview-heading { margin-top: 18px; }
+.experience-v2 .journey-overview-role { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--journey-navy); }
+
+/* Local safeguards for native disclosures, long role labels and reduced motion. */
+html:has(body.experience-v2) { scroll-behavior: auto; }
+.experience-v2 .journey-heading,
+.experience-v2 .journey-role { min-width: 0; }
+.experience-v2 .journey-note { font-size: .9rem; }
+.experience-v2 .journey-boundary { padding-left: 16px; border-left: 2px solid var(--journey-bronze); font-size: .9rem; }
+.experience-v2:has(.journey-milestone[open] > #milestone-2004) .journey-index a[href="#milestone-2004"] .journey-dot,
+.experience-v2:has(.journey-milestone[open] > #milestone-2009) .journey-index a[href="#milestone-2009"] .journey-dot,
+.experience-v2:has(.journey-milestone[open] > #milestone-2017) .journey-index a[href="#milestone-2017"] .journey-dot,
+.experience-v2:has(.journey-milestone[open] > #milestone-2023) .journey-index a[href="#milestone-2023"] .journey-dot,
+.experience-v2:has(.journey-milestone[open] > #milestone-2025) .journey-index a[href="#milestone-2025"] .journey-dot,
+.experience-v2:has(.journey-milestone[open] > #milestone-2026) .journey-index a[href="#milestone-2026"] .journey-dot { background: var(--journey-teal); border-color: var(--journey-teal); }
+.experience-v2 .page .reveal { transition: none; }
+.experience-v2 .journey-milestone summary::marker { content: ''; }
+.experience-v2 .journey-milestone summary:hover { background: #f2ece3; }
+.experience-v2 .journey-role .card-org { color: #56525a; }
+.experience-v2 .journey-timeline { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .experience-v2 .container { padding-left: 20px; padding-right: 20px; }
+  .experience-v2 .journey-role .ministry-location-keep { white-space: normal; }
+  .experience-v2 .journey-role .card-tags { flex-wrap: wrap; }
+}
+
+/* B2 release preparation: local contrast and keyboard-focus corrections. */
+.experience-v2 .card-year { color: #78531f; }
+.experience-v2 .card-org { color: #56525a; }
+.experience-v2 .current-badge { color: #78531f; border-color: #78531f; }
+.experience-v2 .current-badge::before { background: #78531f; }
+.experience-v2 .footer-copy,
+.experience-v2 .footer-disclaimer { color: #c7cbd2; }
+.experience-v2 .journey-dot { border-color: #806b52; }
+.experience-v2 a:focus-visible,
+.experience-v2 button:focus-visible,
+.experience-v2 summary:focus-visible {
+  outline: 3px solid var(--journey-teal);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.experience-v2 .title-subline { color: #56525a; }
