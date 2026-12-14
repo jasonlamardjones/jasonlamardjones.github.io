@@ -4,59 +4,61 @@ import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
 
 
 SNAPSHOT = Path('.github/release-surface.json')
-SITE_HOST = 'jasonlamard.com'
 
 
 def digest(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def json_urls(value):
+def json_urls(value, path=()):
     if isinstance(value, dict):
-        for child in value.values():
-            yield from json_urls(child)
+        if 'id' in value:
+            path += (['id', value['id']],)
+        for key, child in sorted(value.items()):
+            yield from json_urls(child, path + (key,))
     elif isinstance(value, list):
-        for child in value:
-            yield from json_urls(child)
-    elif isinstance(value, str) and value.strip().lower().startswith(('http:', 'https:', '//', 'javascript:', 'data:')):
-        yield value.strip()
+        for index, child in enumerate(value):
+            yield from json_urls(child, path + (index,))
+    elif isinstance(value, str) and (path and path[-1] in ('url', 'href', 'src') or
+                                    value.strip().lower().startswith(('http:', 'https:', '//', 'javascript:', 'data:'))):
+        yield json.dumps([path, value], ensure_ascii=True)
 
 
 class Surface(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.items = set()
+        self.positions = {}
         self.script = None
 
+    def record(self, kind, value):
+        index = self.positions.get(kind, 0)
+        self.positions[kind] = index + 1
+        self.items.add(f'{kind}[{index}] {value}')
+
     def destination(self, kind, value):
-        value = value.strip()
-        if not value:
-            return
-        parsed = urlsplit(value)
-        if (parsed.netloc and (parsed.hostname or '').lower() != SITE_HOST) or parsed.scheme not in ('', 'http', 'https') or value.startswith(('//', '\\')):
-            self.items.add(f'{kind} {value}')
+        self.record(kind, json.dumps(value, ensure_ascii=True))
 
     def handle_starttag(self, tag, attrs):
         params = dict(attrs)
         for name, value in attrs:
             if not value:
                 continue
-            if name in ('href', 'xlink:href', 'action', 'formaction', 'src', 'data'):
+            if name in ('href', 'xlink:href', 'action', 'formaction', 'src', 'data', 'srcset', 'ping', 'poster'):
                 self.destination(f'{tag}:{name}', value)
             if name.startswith('on') or name == 'srcdoc':
-                self.items.add(f'{tag}:{name} sha256:{digest(value.encode())}')
+                self.record(f'{tag}:{name}', 'sha256:' + digest(value.encode()))
         if tag == 'base' and params.get('href'):
             self.items.add('base ' + params['href'])
         if tag == 'meta' and (params.get('http-equiv') or '').lower() == 'refresh':
-            self.items.add('meta:refresh ' + (params.get('content') or ''))
+            self.record('meta:refresh', (params.get('content') or ''))
         if tag == 'script':
             if params.get('src'):
                 keys = ('src', 'integrity', 'crossorigin', 'type')
-                self.items.add('script:load ' + json.dumps({k: params[k] for k in keys if k in params}, sort_keys=True))
+                self.record('script:load', json.dumps({k: params[k] for k in keys if k in params}, sort_keys=True))
             self.script = ((params.get('type') or '').strip().lower(), [])
 
     def handle_startendtag(self, tag, attrs):
@@ -77,9 +79,9 @@ class Surface(HTMLParser):
             return
         if script_type in ('application/json', 'application/ld+json'):
             for url in json_urls(json.loads(source)):
-                self.destination('embedded-json:url', url)
+                self.record('embedded-json:url', url)
         else:
-            self.items.add('script:inline sha256:' + digest(source.encode()))
+            self.record('script:inline', 'sha256:' + digest(source.encode()))
 
 
 def inventory(root):
@@ -104,7 +106,7 @@ def inventory(root):
         elif path.name == 'resources-data.json':
             parser = Surface()
             for url in json_urls(json.loads(path.read_text(encoding='utf-8-sig'))):
-                parser.destination('resource-data:url', url)
+                parser.record('resource-data:url', url)
             items = parser.items
         else:
             continue
